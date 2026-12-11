@@ -59,7 +59,7 @@ window.LAB = {
       detail: ["London Digital Twin Research Centre, Middlesex University, London NW4 4BT, United Kingdom",
                "Agora Intelligence Laboratory, Ha Noi 100000, Vietnam"] },
     { name: "Huong-Giang Le", initials: "HGL", degree: "PhD", url: "https://www.researchgate.net/profile/Huong-Giang-Le-2", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
-    { name: "Dang-Khoa Pham", initials: "DKP", degree: "PhD", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" },
+    { name: "Dang-Khoa Pham", initials: "DKP", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" },
     { name: "Tan-Phat Huynh", initials: "TPH", detail: "Institute of Plant and Microbial Biology, Academia Sinica, Taipei 115201, Taiwan" }
   ],
 
