@@ -29,7 +29,7 @@ window.LAB = {
     role: "Founder & Lead",
     affiliation: "Postdoctoral Fellow, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center",
     bio: [
-      "Quang-Hien (Henry) Kha is a Postdoctoral Fellow in the Department of Imaging Physics at The University of Texas MD Anderson Cancer Center. Henry trained at Taipei Medical University, working on explainable machine learning for drug–drug and drug–food interaction prediction, radiomics, and protein bioinformatics.",
+      "Henry is a Postdoctoral Fellow in the Department of Imaging Physics at The University of Texas MD Anderson Cancer Center. Henry trained at Taipei Medical University, working on explainable machine learning for drug–drug and drug–food interaction prediction, radiomics, and protein bioinformatics.",
       "Henry's research spans CT and MRI radiomics for cancer prognosis, uncertainty-aware models for drug safety, and interpretable AI for clinical prediction, with more than 50 publications and over 1,100 citations. KHA Research Lab brings this work together around one goal: AI that combines medical knowledge with multimodal patient data to support safer, more trustworthy cancer care."
     ],
     links: [
@@ -53,7 +53,7 @@ window.LAB = {
   collaborators: [
     // { name: "Full Name", degree: "PhD", detail: "Department, Institution", url: "https://..." }  (degree, detail and url are optional;
     //   for several affiliations, use a list: detail: ["Affiliation 1", "Affiliation 2"])
-    { name: "Kuei-Hung Lai", degree: "PhD", detail: "Associate Professor, Graduate Institute of Pharmacognosy, Taipei Medical University, Taipei, Taiwan" },
+    { name: "Kuei-Hung Lai", degree: "PhD", detail: "Graduate Institute of Pharmacognosy, Taipei Medical University, Taipei, Taiwan" },
     { name: "Ngoc-Thac Pham", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
     { name: "Quang Anh N. D.", url: "https://www.linkedin.com/in/fiyud/",
       detail: ["London Digital Twin Research Centre, Middlesex University, London NW4 4BT, United Kingdom",
