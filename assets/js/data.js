@@ -53,12 +53,12 @@ window.LAB = {
     // { name: "Full Name", initials: "FN", degree: "PhD", photo: "assets/img/people/name.jpg", detail: "Department, Institution", url: "https://..." }
     //   (degree, photo, detail and url are optional; with no photo, the initials are shown;
     //   for several affiliations, use a list: detail: ["Affiliation 1", "Affiliation 2"])
-    { name: "Kuei-Hung Lai", initials: "KHL", degree: "PhD", detail: "Graduate Institute of Pharmacognosy, Taipei Medical University, Taipei, Taiwan" },
-    { name: "Ngoc-Thac Pham", initials: "NTP", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
+    { name: "Kuei-Hung Lai", initials: "KHL", degree: "PhD", url: "https://hub.tmu.edu.tw/en/persons/kuei-hung-lai/", detail: "Graduate Institute of Pharmacognosy, Taipei Medical University, Taipei, Taiwan" },
+    { name: "Ngoc-Thac Pham", initials: "NTP", degree: "PhD", url: "https://www.researchgate.net/profile/Pham-Thac", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
     { name: "Quang Anh N. D.", initials: "QA", url: "https://www.linkedin.com/in/fiyud/",
       detail: ["London Digital Twin Research Centre, Middlesex University, London NW4 4BT, United Kingdom",
                "Agora Intelligence Laboratory, Ha Noi 100000, Vietnam"] },
-    { name: "Huong-Giang Le", initials: "HGL", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
+    { name: "Huong-Giang Le", initials: "HGL", degree: "PhD", url: "https://www.researchgate.net/profile/Huong-Giang-Le-2", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
     { name: "Dang-Khoa Pham", initials: "DKP", degree: "PhD", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" },
     { name: "Tan-Phat Huynh", initials: "TPH", detail: "Institute of Plant and Microbial Biology, Academia Sinica, Taipei 115201, Taiwan" }
   ],
