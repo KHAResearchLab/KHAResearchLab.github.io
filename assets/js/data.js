@@ -3,19 +3,19 @@
    Edit this file to update people, news, publications and
    software. No build step needed: save, commit, push.
 
-   Anything in [square brackets] is a placeholder to replace.
+   Members, collaborators and alumni sections hide themselves when empty.
    ========================================================= */
 
 window.LAB = {
   name: "Knowledge-driven Healthcare AI Research Lab",
   short: "KHA Research Lab",
   tagline: "Knowledge-driven AI for safer, smarter cancer care.",
-  email: "[contact@your-lab-domain.org]",
+  email: "khaquanghien@gmail.com",
   location: "Houston, Texas, USA",
   github: "https://github.com/KHAResearchLab",
   orcid: "https://orcid.org/0000-0002-7676-3843",
   scholar: "https://scholar.google.com/citations?user=gYxFdzcAAAAJ&hl=en",
-  linkedin: "https://www.linkedin.com/in/[your-profile]",
+  linkedin: "https://www.linkedin.com/in/quanghien-kha-887372218/",
   x: "",
 
   // Names to bold in author lists (match how they appear in papers)
@@ -27,33 +27,27 @@ window.LAB = {
     initials: "QHK",
     photo: "", // e.g. "assets/img/people/henry.jpg"
     role: "Founder & Lead",
-    affiliation: "Postdoctoral Fellow, The University of Texas MD Anderson Cancer Center",
+    affiliation: "Postdoctoral Fellow, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center",
     bio: [
-      "[Write 2–3 sentences about your background: training, PhD topic, and what brought you to healthcare AI.]",
-      "[Describe your current postdoctoral work and the vision behind KHA Research Lab: combining structured medical knowledge (ontologies, knowledge graphs, guidelines) with modern machine learning and large language models to build clinical AI that is accurate, explainable and trustworthy.]"
+      "Quang-Hien (Henry) Kha is a Postdoctoral Fellow in the Department of Imaging Physics at The University of Texas MD Anderson Cancer Center. Henry trained at Taipei Medical University, working on explainable machine learning for drug–drug and drug–food interaction prediction, radiomics, and protein bioinformatics.",
+      "Henry's research spans CT and MRI radiomics for cancer prognosis, uncertainty-aware models for drug safety, and interpretable AI for clinical prediction, with more than 50 publications and over 1,100 citations. KHA Research Lab brings this work together around one goal: AI that combines medical knowledge with multimodal patient data to support safer, more trustworthy cancer care."
     ],
     links: [
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=gYxFdzcAAAAJ&hl=en" },
-      { label: "CV (PDF)", url: "[assets/cv.pdf]" },
       { label: "GitHub", url: "https://github.com/HienKha" },
       { label: "ORCID", url: "https://orcid.org/0000-0002-7676-3843" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/[your-profile]" }
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/quanghien-kha-887372218/" }
     ]
   },
 
-  // Current members. Add as many as needed.
+  // Current members. The section is hidden while this list is empty.
   members: [
-    { name: "[Member Name]", initials: "MN", role: "PhD Student", photo: "",
-      bio: "[Research interests, e.g. clinical NLP and knowledge graphs.]", links: [{ label: "Website", url: "#" }] },
-    { name: "[Member Name]", initials: "MN", role: "Research Intern", photo: "",
-      bio: "[Research interests, e.g. multimodal oncology imaging.]", links: [] },
-    { name: "[Member Name]", initials: "MN", role: "Visiting Researcher", photo: "",
-      bio: "[Research interests, e.g. LLM evaluation in medicine.]", links: [] }
+    // { name: "Full Name", initials: "FN", role: "PhD Student", photo: "assets/img/people/name.jpg",
+    //   bio: "Research interests.", links: [{ label: "Website", url: "https://..." }] }
   ],
 
   collaborators: [
-    { name: "[Collaborator Name]", detail: "[Department, Institution]" },
-    { name: "[Collaborator Name]", detail: "[Department, Institution]" }
+    // { name: "Full Name", detail: "Department, Institution" }
   ],
 
   alumni: [
@@ -68,11 +62,20 @@ window.LAB = {
   ],
 
   /* ---------------- PUBLICATIONS ---------------- */
-  // Imported from OpenAlex (ORCID 0000-0002-7676-3843). "tags" must match "topics";
+  // Google Scholar metrics, update by hand now and then.
+  metrics: { citations: "1,100+", hIndex: 13, i10: 14, asOf: "Dec 2026" },
+
+  // Imported from OpenAlex (ORCID 0000-0002-7676-3843) and checked against Google Scholar. "tags" must match "topics";
   // "type" is one of: Journal, Conference, Preprint, Book chapter, Abstract.
   topics: ["Medical Imaging", "Drug Safety & Discovery", "Bioinformatics", "Clinical AI & XAI", "LLMs & Multimodal", "Collaborations"],
   types: ["Journal", "Conference", "Preprint", "Book chapter", "Abstract"],
   publications: [
+    { year: 2026, type: "Preprint",
+      title: "Interpretable Machine Learning for Population-Level Severe Tooth Loss Prediction: A Two-Axis External Validation",
+      authors: "Quang Tuan Lam, Fang-Yu Fan, Yung-Li Wang, Chia-Yu Wu, Ying-Sui Sun, …, Quang-Hien Kha, …, I-Ta Lee",
+      venue: "medRxiv",
+      tags: ["Clinical AI & XAI"],
+      links: { paper: "https://doi.org/10.64898/2026.04.03.26350106" } },
     { year: 2026, type: "Journal",
       title: "Deciphering the anti-pancreatic ductal adenocarcinoma mechanisms of Tithonia diversifolia leaves through integrated network pharmacology, in silico, and in vitro analyses",
       authors: "Ngoc-Thac Pham, Thuy-Tien Thi Phan, Huong-Giang Le, Quoc-Dung Tran Huynh, 沈耀安, …, Quang-Hien Kha, …, Kuei-Hung Lai",

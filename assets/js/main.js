@@ -158,7 +158,12 @@
       </div>`;
   }
   const memEl = $("#members");
-  if (memEl) {
+  if (memEl && !L.members.length) {
+    memEl.closest(".people-group").innerHTML = `
+      <span class="eyebrow">Team</span>
+      <h2>We're growing</h2>
+      <p class="lead">KHA Research Lab is just getting started. If you'd like to be one of our first members or collaborators, <a href="join.html">we'd love to hear from you</a>.</p>`;
+  } else if (memEl) {
     memEl.innerHTML = L.members.map((m) => `
       <article class="card person">
         ${photo(m)}
@@ -198,7 +203,8 @@
   const counts = {
     publications: L.publications.filter((p) => p.type !== "Abstract").length,
     software: (L.software || []).length,
-    abstracts: L.publications.filter((p) => p.type === "Abstract").length
+    abstracts: L.publications.filter((p) => p.type === "Abstract").length,
+    citations: (L.metrics && L.metrics.citations) || "–"
   };
   document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = counts[el.dataset.count] ?? el.textContent; });
 

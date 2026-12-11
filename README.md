@@ -25,7 +25,7 @@ Most updates only touch `assets/js/data.js`:
 - **New paper**: add an object to `publications` (set `featured: true` to show it on the home page).
 - **News**: add an item to the top of `news`.
 - **New member**: add to `members`; put a square photo in `assets/img/people/` and set `photo`.
-- Replace every `[placeholder]` value (email, GitHub, Scholar, bios).
+- Contact links (email, GitHub, Scholar, ORCID, LinkedIn) are at the top of `data.js`.
 
 Research-area text is in `research.html` and the home-page cards in `index.html`.
 

@@ -328,3 +328,6 @@ p { margin: 0 0 1em; }
 .repo-paper { font-size: .88rem; color: var(--gray-500); margin-bottom: 4px; }
 .repo-paper a { font-weight: 600; }
 .repo .foot.pub-links { justify-content: flex-start; gap: 8px; }
+.pub-metrics { font-size: .9rem; color: var(--gray-500); margin: -8px 0 0; }
+.pub-metrics b { color: var(--ink); }
+.pub-metrics span { font-size: .8rem; }

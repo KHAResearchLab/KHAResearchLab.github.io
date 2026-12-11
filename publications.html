@@ -34,6 +34,7 @@
           <div class="chips" id="type-chips" role="group" aria-label="Filter by type"></div>
           <span id="pub-count" class="pub-count"></span>
         </div>
+        <p id="pub-metrics" class="pub-metrics"></p>
         <div id="pub-list"></div>
         <p class="notice mt-2">For a complete and up-to-date list, see our lab lead's <a href="#" id="scholar-link" target="_blank" rel="noopener">Google Scholar</a> and <a href="#" id="orcid-link" target="_blank" rel="noopener">ORCID</a> profiles.</p>
       </div>
@@ -42,6 +43,7 @@
   <footer id="site-footer"></footer>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
-  <script>document.getElementById("orcid-link").href = LAB.orcid; document.getElementById("scholar-link").href = LAB.scholar;</script>
+  <script>document.getElementById("orcid-link").href = LAB.orcid; document.getElementById("scholar-link").href = LAB.scholar;
+    if (LAB.metrics) document.getElementById("pub-metrics").innerHTML = `Google Scholar: <b>${LAB.metrics.citations}</b> citations · h-index <b>${LAB.metrics.hIndex}</b> · i10-index <b>${LAB.metrics.i10}</b> <span>(as of ${LAB.metrics.asOf})</span>`;</script>
 </body>
 </html>
