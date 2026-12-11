@@ -14,7 +14,7 @@ window.LAB = {
   location: "Houston, Texas, USA",
   github: "https://github.com/KHAResearchLab",
   orcid: "https://orcid.org/0000-0002-7676-3843",
-  scholar: "https://scholar.google.com/[your-profile]",
+  scholar: "https://scholar.google.com/citations?user=gYxFdzcAAAAJ&hl=en",
   linkedin: "https://www.linkedin.com/in/[your-profile]",
   x: "",
 
@@ -33,7 +33,7 @@ window.LAB = {
       "[Describe your current postdoctoral work and the vision behind KHA Research Lab: combining structured medical knowledge (ontologies, knowledge graphs, guidelines) with modern machine learning and large language models to build clinical AI that is accurate, explainable and trustworthy.]"
     ],
     links: [
-      { label: "Google Scholar", url: "https://scholar.google.com/[your-profile]" },
+      { label: "Google Scholar", url: "https://scholar.google.com/citations?user=gYxFdzcAAAAJ&hl=en" },
       { label: "CV (PDF)", url: "[assets/cv.pdf]" },
       { label: "GitHub", url: "https://github.com/HienKha" },
       { label: "ORCID", url: "https://orcid.org/0000-0002-7676-3843" },
