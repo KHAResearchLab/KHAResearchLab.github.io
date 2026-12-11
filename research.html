@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research · KHA Lab</title>
+  <meta name="description" content="Research areas of the Knowledge-driven Healthcare AI Lab: medical knowledge graphs, knowledge-grounded LLMs, multimodal oncology AI and trustworthy clinical AI.">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="bar"></div>
+        <h1>Research</h1>
+        <p class="lead">We combine what medicine already knows with what data can teach, to build AI that is accurate, explainable and ready for the clinic.</p>
+      </div>
+    </section>
+
+    <!-- APPROACH -->
+    <section class="section section--dark">
+      <div class="container">
+        <span class="eyebrow">Our Approach</span>
+        <h2>Knowledge in, trustworthy decisions out</h2>
+        <p class="lead" style="color:#9a9da4">Every project follows the same path, from curated medical knowledge to evaluation with clinicians.</p>
+        <div class="pipeline mt-2">
+          <div class="step"><h3>Curate knowledge</h3><p>Ontologies (SNOMED CT, NCIt, UMLS), clinical guidelines, literature and expert rules.</p></div>
+          <div class="step"><h3>Link to patients</h3><p>Connect knowledge to EHR, imaging, pathology and genomics in unified representations.</p></div>
+          <div class="step"><h3>Learn &amp; reason</h3><p>Graph learning, knowledge-guided training and grounded LLMs that explain their outputs.</p></div>
+          <div class="step"><h3>Validate in clinic</h3><p>Prospective evaluation, fairness audits and co-design with oncologists.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THEMES -->
+    <section class="section">
+      <div class="container">
+        <article class="theme" id="knowledge-graphs">
+          <div><div class="theme-num">01</div><h2>Medical Knowledge Graphs</h2></div>
+          <div>
+            <p>Clinical knowledge is scattered across ontologies, guidelines, trial protocols and millions of papers. We build oncology knowledge graphs that make this knowledge computable and connect it to real-world patient data.</p>
+            <ul>
+              <li>Automated knowledge-graph construction from guidelines and literature</li>
+              <li>Ontology alignment and entity linking for clinical text</li>
+              <li>Graph representation learning for patient similarity and outcome prediction</li>
+            </ul>
+            <div class="tags"><span class="tag">Knowledge graphs</span><span class="tag">Ontologies</span><span class="tag">Graph neural networks</span></div>
+          </div>
+        </article>
+
+        <article class="theme" id="llms">
+          <div><div class="theme-num">02</div><h2>Knowledge-grounded Large Language Models</h2></div>
+          <div>
+            <p>LLMs are fluent but can hallucinate. We ground them in verified medical knowledge so their answers are factual, traceable and consistent with current evidence.</p>
+            <ul>
+              <li>Retrieval- and graph-augmented generation (RAG / GraphRAG) for oncology</li>
+              <li>Clinical information extraction and summarization from notes and reports</li>
+              <li>Benchmarks for factuality, safety and reasoning in medical LLMs</li>
+            </ul>
+            <div class="tags"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Clinical NLP</span><span class="tag">Agents</span></div>
+          </div>
+        </article>
+
+        <article class="theme" id="multimodal">
+          <div><div class="theme-num">03</div><h2>Multimodal Oncology AI</h2></div>
+          <div>
+            <p>Cancer care depends on many data types. We develop models that fuse radiology, digital pathology, genomics and clinical records, guided by biological and clinical priors.</p>
+            <ul>
+              <li>Knowledge-guided fusion of imaging, pathology and omics</li>
+              <li>Prognosis and treatment-response prediction</li>
+              <li>Foundation-model adaptation for low-data clinical tasks</li>
+            </ul>
+            <div class="tags"><span class="tag">Radiology</span><span class="tag">Pathology</span><span class="tag">Genomics</span><span class="tag">Foundation models</span></div>
+          </div>
+        </article>
+
+        <article class="theme" id="trustworthy">
+          <div><div class="theme-num">04</div><h2>Trustworthy &amp; Translational Clinical AI</h2></div>
+          <div>
+            <p>AI only helps patients if clinicians can trust it. We study explainability, uncertainty, fairness and robustness, and partner with clinicians to evaluate tools in real workflows.</p>
+            <ul>
+              <li>Explanations expressed in clinical concepts, not pixels or tokens</li>
+              <li>Uncertainty quantification and safe deferral to experts</li>
+              <li>Bias auditing across populations and care settings</li>
+            </ul>
+            <div class="tags"><span class="tag">Explainability</span><span class="tag">Fairness</span><span class="tag">Clinical decision support</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--alt">
+      <div class="container">
+        <div class="cta">
+          <div><h2>Interested in collaborating?</h2><p>We partner with clinicians, data scientists and institutions on knowledge-driven AI projects.</p></div>
+          <a class="btn" href="join.html">Get in touch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
