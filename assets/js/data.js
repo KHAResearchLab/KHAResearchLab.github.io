@@ -398,11 +398,6 @@ window.LAB = {
   /* ---------------- SOFTWARE & DATA ---------------- */
   // Each item can have several links. "paper" names the publication it comes from.
   software: [
-    { kind: "Software", name: "T-DDI",
-      desc: "Descriptor-based deep learning framework for multi-class drug–drug interaction prediction across 178 interaction types, with uncertainty-aware estimation and LIME explanations. Includes preprocessing, training and evaluation scripts.",
-      paper: { label: "npj Digital Medicine (2026)", url: "https://doi.org/10.1038/s41746-026-03025-2" },
-      tags: ["Python", "PyTorch", "Apache-2.0"],
-      links: [ { label: "GitHub", url: "https://github.com/HienKha/tddi" }, { label: "Release v1.0.0", url: "https://github.com/HienKha/tddi/tree/v1.0.0" } ] },
     { kind: "Web tool", name: "T-DDI Web App",
       desc: "Interactive web application to screen drug pairs for potential interactions, with confidence-stratified predictions and feature-level explanations.",
       paper: { label: "npj Digital Medicine (2026)", url: "https://doi.org/10.1038/s41746-026-03025-2" },
@@ -412,11 +407,6 @@ window.LAB = {
       desc: "Preprocessed drug–drug interaction benchmark of 868,069 drug pairs spanning 178 interaction types, derived from DrugBank.",
       paper: { label: "npj Digital Medicine (2026)", url: "https://doi.org/10.1038/s41746-026-03025-2" },
       tags: ["Zenodo", "Benchmark"],
-      links: [ { label: "Zenodo", url: "https://doi.org/10.5281/zenodo.17923583" } ] },
-    { kind: "Model", name: "T-DDI Model Artifacts",
-      desc: "Trained weights, out-of-fold predictions and threshold selection files for reproducing the T-DDI results on DDI2025.",
-      paper: { label: "npj Digital Medicine (2026)", url: "https://doi.org/10.1038/s41746-026-03025-2" },
-      tags: ["Zenodo", "Weights"],
-      links: [ { label: "Zenodo", url: "https://doi.org/10.5281/zenodo.19588890" } ] }
+      links: [ { label: "Zenodo", url: "https://doi.org/10.5281/zenodo.17923583" } ] }
   ]
 };
