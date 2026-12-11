@@ -5,10 +5,10 @@
 
 :root {
   /* Brand */
-  --red: #c8102e;          /* primary crimson */
-  --red-dark: #9b0d23;     /* hover / pressed */
-  --red-soft: #e8495f;     /* accents on dark backgrounds */
-  --red-tint: #fbeaec;     /* subtle fills */
+  --red: #d81c34;          /* primary crimson — sampled from the logo */
+  --red-dark: #9a1020;     /* hover / pressed — logo shade red */
+  --red-soft: #ea4a60;     /* accents on dark backgrounds */
+  --red-tint: #fceaed;     /* subtle fills */
 
   /* Neutrals */
   --ink: #111214;          /* near-black: hero, footer, headings */
@@ -93,7 +93,7 @@ p { margin: 0 0 1em; }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
 .brand { display: flex; align-items: center; gap: 12px; color: var(--ink); }
 .brand:hover { text-decoration: none; color: var(--ink); }
-.brand img { width: 38px; height: 38px; }
+.brand img { width: 42px; height: 42px; }
 .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
 .brand-name { font-weight: 800; font-size: 1.15rem; letter-spacing: .02em; }
 .brand-name span { color: var(--red); }

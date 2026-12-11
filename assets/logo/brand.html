@@ -1,12 +1,107 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>KHA Research Lab brand sheet</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHA Research Lab — brand sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
- body{margin:0;font-family:Inter,sans-serif}
- .row{display:flex;gap:48px;align-items:center;padding:48px}
- .light{background:#fff}.alt{background:#F7F6F4}.dark{background:#111214}
- img{display:block}
-</style></head><body>
-<div class="row light"><img src="khalab-mark.svg" width="200"><img src="khalab-logo-horizontal.svg" width="640"><img src="khalab-mark.svg" width="32"></div>
-<div class="row dark"><img src="khalab-mark-reverse.svg" width="200"><img src="khalab-logo-horizontal-reverse.svg" width="640"><img src="khalab-mark-reverse.svg" width="32"></div>
-</body></html>
+  :root { --red:#d81c34; --ink:#141414; --alt:#f7f6f4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,sans-serif; color:var(--ink); }
+  header { padding:56px 48px 32px; }
+  h1 { font-size:1.6rem; margin:0 0 6px; letter-spacing:-.01em; }
+  h2 { font-size:.78rem; text-transform:uppercase; letter-spacing:.12em; color:#6b6f76;
+       margin:0 0 20px; font-weight:600; }
+  p.note { color:#6b6f76; margin:0; max-width:62ch; font-size:.92rem; }
+  section { padding:40px 48px; border-top:1px solid #e6e4e1; }
+  .row { display:flex; gap:56px; align-items:center; flex-wrap:wrap; }
+  .light { background:#fff; } .alt { background:var(--alt); }
+  .dark { background:var(--ink); } .red { background:var(--red); }
+  .dark h2, .red h2 { color:rgba(255,255,255,.65); }
+  img { display:block; }
+  .swatches { display:flex; gap:20px; flex-wrap:wrap; }
+  .sw { width:150px; font-size:.8rem; }
+  .sw i { display:block; height:76px; border-radius:8px; border:1px solid rgba(0,0,0,.08); }
+  .sw b { display:block; margin-top:8px; font-weight:600; }
+  .sw span { color:#6b6f76; }
+  code { background:#f1efec; padding:2px 6px; border-radius:4px; font-size:.85em; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>KHA Research Lab — brand sheet</h1>
+  <p class="note">Four lockups × four colour variants. Web PNGs ship next to this page in
+  <code>assets/logo/png/</code>; print files at 600 and 900&nbsp;dpi are kept in the lab brand kit.</p>
+</header>
+
+<section class="light">
+  <h2>Primary · on light</h2>
+  <div class="row">
+    <img src="png/kha-mark-color-512w.png" width="150" alt="KHA mark">
+    <img src="png/kha-lockup-vertical-color-1200w.png" width="260" alt="KHA vertical lockup">
+    <img src="png/kha-lockup-horizontal-color-1600w.png" width="420" alt="KHA horizontal lockup">
+  </div>
+</section>
+
+<section class="alt">
+  <h2>Short lockups · no tagline</h2>
+  <div class="row">
+    <img src="png/kha-lockup-vertical-short-color-1200w.png" width="170" alt="KHA vertical short lockup">
+    <img src="png/kha-lockup-horizontal-short-color-1600w.png" width="360" alt="KHA horizontal short lockup">
+    <img src="png/kha-wordmark-color-800w.png" width="300" alt="KHA wordmark">
+  </div>
+</section>
+
+<section class="dark">
+  <h2>On dark — <code>-ondark</code> keeps the brand red, <code>-white</code> goes mono</h2>
+  <div class="row">
+    <img src="png/kha-mark-white-512w.png" width="150" alt="KHA mark, white">
+    <img src="png/kha-lockup-vertical-ondark-1200w.png" width="260" alt="KHA vertical lockup on dark">
+    <img src="png/kha-lockup-horizontal-white-1600w.png" width="420" alt="KHA horizontal lockup, white">
+  </div>
+</section>
+
+<section class="red">
+  <h2>On brand red — white only</h2>
+  <div class="row">
+    <img src="png/kha-mark-white-512w.png" width="150" alt="KHA mark, white">
+    <img src="png/kha-lockup-horizontal-white-1600w.png" width="420" alt="KHA horizontal lockup, white">
+  </div>
+</section>
+
+<section class="light">
+  <h2>One colour · for engraving, stamping and single-ink print</h2>
+  <div class="row">
+    <img src="png/kha-mark-black-512w.png" width="150" alt="KHA mark, black">
+    <img src="png/kha-lockup-horizontal-black-1600w.png" width="420" alt="KHA horizontal lockup, black">
+  </div>
+</section>
+
+<section class="light">
+  <h2>Favicon · reduced mark</h2>
+  <p class="note" style="margin-bottom:20px">Below 48&nbsp;px the DNA, nodes and ECG collapse,
+  so small icons use the mark reduced to its two-tone cross.</p>
+  <div class="row" style="gap:32px; align-items:flex-end">
+    <img src="../favicon/favicon-16x16.png" width="16" alt="16 px">
+    <img src="../favicon/favicon-24x24.png" width="24" alt="24 px">
+    <img src="../favicon/favicon-32x32.png" width="32" alt="32 px">
+    <img src="../favicon/favicon-48x48.png" width="48" alt="48 px">
+    <img src="../favicon/favicon-64x64.png" width="64" alt="64 px">
+    <img src="../favicon/favicon-128x128.png" width="128" alt="128 px">
+  </div>
+</section>
+
+<section class="light">
+  <h2>Palette</h2>
+  <div class="swatches">
+    <div class="sw"><i style="background:#d81c34"></i><b>KHA Red</b><span>#D81C34</span></div>
+    <div class="sw"><i style="background:#9a1020"></i><b>Shade Red</b><span>#9A1020</span></div>
+    <div class="sw"><i style="background:#141414"></i><b>Ink</b><span>#141414</span></div>
+    <div class="sw"><i style="background:#ffffff"></i><b>White</b><span>#FFFFFF</span></div>
+  </div>
+</section>
+
+</body>
+</html>
