@@ -11,7 +11,7 @@
     ["publications.html", "Publications"],
     ["software.html", "Code & Data"],
     ["news.html", "News"],
-    ["join.html", "Join Us"]
+    ["join.html", "Work with Us"]
   ];
   const here = location.pathname.split("/").pop() || "index.html";
 
