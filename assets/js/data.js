@@ -1,5 +1,5 @@
 /* =========================================================
-   KHA Lab — SITE CONTENT
+   KHA Research Lab — SITE CONTENT
    Edit this file to update people, news, publications and
    software. No build step needed: save, commit, push.
 
@@ -7,8 +7,8 @@
    ========================================================= */
 
 window.LAB = {
-  name: "Knowledge-driven Healthcare AI Lab",
-  short: "KHA Lab",
+  name: "Knowledge-driven Healthcare AI Research Lab",
+  short: "KHA Research Lab",
   tagline: "Knowledge-driven AI for safer, smarter cancer care.",
   email: "[contact@your-lab-domain.org]",
   location: "Houston, Texas, USA",
@@ -29,7 +29,7 @@ window.LAB = {
     affiliation: "Postdoctoral Fellow, The University of Texas MD Anderson Cancer Center",
     bio: [
       "[Write 2–3 sentences about your background: training, PhD topic, and what brought you to healthcare AI.]",
-      "[Describe your current postdoctoral work and the vision behind KHA Lab: combining structured medical knowledge (ontologies, knowledge graphs, guidelines) with modern machine learning and large language models to build clinical AI that is accurate, explainable and trustworthy.]"
+      "[Describe your current postdoctoral work and the vision behind KHA Research Lab: combining structured medical knowledge (ontologies, knowledge graphs, guidelines) with modern machine learning and large language models to build clinical AI that is accurate, explainable and trustworthy.]"
     ],
     links: [
       { label: "Google Scholar", url: "https://scholar.google.com/[your-profile]" },
@@ -61,7 +61,7 @@ window.LAB = {
   /* ---------------- NEWS ---------------- */
   // Newest first. "cat" is optional: Paper, Award, Talk, Team, Grant, Lab
   news: [
-    { date: "2026-12", cat: "Lab", text: "<strong>KHA Lab website is live!</strong> Welcome to the Knowledge-driven Healthcare AI Lab." },
+    { date: "2026-12", cat: "Lab", text: "<strong>KHA Research Lab website is live!</strong> Welcome to the Knowledge-driven Healthcare AI Research Lab." },
     { date: "2026-11", cat: "Paper", text: "[Example] Our paper on <strong>[title]</strong> was accepted at <strong>[venue]</strong>." },
     { date: "2026-10", cat: "Talk", text: "[Example] Invited talk on knowledge-grounded LLMs for oncology at <strong>[event]</strong>." },
     { date: "2026-09", cat: "Team", text: "[Example] Welcome <strong>[new member]</strong>, who joins as a research intern." }

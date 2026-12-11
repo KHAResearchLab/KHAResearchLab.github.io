@@ -1,4 +1,4 @@
-/* KHA Lab — shared layout + renderers. Content lives in data.js. */
+/* KHA Research Lab — shared layout + renderers. Content lives in data.js. */
 (function () {
   const L = window.LAB;
   const $ = (s, r = document) => r.querySelector(s);
@@ -19,7 +19,7 @@
     <a class="brand" href="index.html" aria-label="${esc(L.short)} home">
       <img src="assets/img/${logo}" alt="" width="40" height="40">
       <span class="brand-text">
-        <span class="brand-name">KHA <span>Lab</span></span>
+        <span class="brand-name">KHA <span>Research Lab</span></span>
         <span class="brand-sub">Knowledge-driven Healthcare AI</span>
       </span>
     </a>`;
@@ -67,7 +67,7 @@
         </div>
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} ${esc(L.name)}</span>
-          <span class="disclaimer">KHA Lab is an independent research group. Institutional affiliations listed belong to individual members; this is not an official website of any institution, and views expressed are the authors' own.</span>
+          <span class="disclaimer">KHA Research Lab is an independent research group. Institutional affiliations listed belong to individual members; this is not an official website of any institution, and views expressed are the authors' own.</span>
         </div>
       </div>`;
   }

@@ -1,6 +1,6 @@
-# KHA Lab: Knowledge-driven Healthcare AI Lab
+# KHA Research Lab: Knowledge-driven Healthcare AI Research Lab
 
-Static website for the KHA Lab. Plain HTML/CSS/JS with no build step, hosted free on GitHub Pages.
+Static website for the KHA Research Lab. Plain HTML/CSS/JS with no build step, hosted free on GitHub Pages.
 
 ## Structure
 
@@ -49,7 +49,7 @@ Research-area text is in `research.html` and the home-page cards in `index.html`
    ```bash
    git init
    git add .
-   git commit -m "Initial KHA Lab website"
+   git commit -m "Initial KHA Research Lab website"
    git branch -M main
    git remote add origin https://github.com/KHAResearchLab/KHAResearchLab.github.io.git
    git push -u origin main
@@ -71,7 +71,7 @@ Files are in `assets/logo/`. Open `assets/logo/brand.html` to see them all toget
 |---|---|
 | `khalab-mark.svg` / `png/khalab-mark-300dpi.png` (2400×2400) | Icon on light backgrounds |
 | `khalab-mark-reverse.svg` / `png/khalab-mark-reverse-300dpi.png` | Icon on dark backgrounds |
-| `png/khalab-logo-horizontal-300dpi.png` (3888×1088) | Full logo, transparent, for light backgrounds |
+| `png/khalab-logo-horizontal-300dpi.png` (4068×816) | Full logo, transparent, for light backgrounds |
 | `png/khalab-logo-horizontal-reverse-300dpi.png` | Full logo, transparent, for dark backgrounds |
 | `png/khalab-logo-horizontal-white-bg-300dpi.png` / `-black-bg-` | Full logo on a solid background (slides, posters) |
 
