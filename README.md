@@ -78,3 +78,9 @@ Files are in `assets/logo/`. Open `assets/logo/brand.html` to see them all toget
 Concept: the four arms of a medical cross are four data modalities (imaging, genomics, clinical records, physiological signals). They meet at a red knowledge-graph / AI hub, which stands for knowledge-driven multimodal AI for healthcare.
 
 The SVG lockups use the Inter font. On machines without Inter, use the PNGs.
+
+## Seeing your changes
+
+GitHub Pages lets browsers cache files for up to 10 minutes. After pushing:
+- Press **Ctrl+F5** (Windows) or **Cmd+Shift+R** (Mac) to force-reload, or wait about 10 minutes.
+- The CSS/JS links in every page end in `?v=<number>`. Changing that number (same value in all 7 pages) makes every visitor's browser fetch the new files right away.
