@@ -178,7 +178,7 @@
   const listInto = (id, arr) => {
     const el = $(id); if (!el) return;
     if (!arr.length) { el.closest(".people-group").remove(); return; }
-    el.innerHTML = arr.map((c) => `<li><b>${esc(c.name)}</b><br><span>${esc(c.detail)}</span></li>`).join("");
+    el.innerHTML = arr.map((c) => `<li><b>${esc(c.name)}</b>${c.detail ? `<br><span>${esc(c.detail)}</span>` : ""}</li>`).join("");
   };
   listInto("#collaborators", L.collaborators);
   listInto("#alumni", L.alumni);

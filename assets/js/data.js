@@ -47,7 +47,14 @@ window.LAB = {
   ],
 
   collaborators: [
-    // { name: "Full Name", detail: "Department, Institution" }
+    // { name: "Full Name", detail: "Department, Institution" }  (detail is optional)
+    { name: "Ngoc-Thac Pham", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
+    { name: "Quang Anh N. D.", detail: "" },
+    { name: "Huong-Giang Le", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
+    { name: "Dang-Khoa Pham", detail: "" },
+    { name: "Phi Pham-Van-Hoang", detail: "" },
+    { name: "Duc-Toan Nguyen", detail: "" },
+    { name: "Tan-Phat Huynh", detail: "" }
   ],
 
   alumni: [
