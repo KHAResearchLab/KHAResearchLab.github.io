@@ -102,7 +102,7 @@
       <div>
         <div class="pub-title">${esc(p.title)}</div>
         <div class="pub-authors">${boldSelf(p.authors)}</div>
-        <div class="pub-venue">${esc(p.venue)}</div>
+        <div class="pub-venue">${p.type ? `<span class="pub-type">${esc(p.type)}</span>` : ""}${esc(p.venue || "")}${p.year ? `, ${p.year}` : ""}</div>
         <div class="pub-links">${Object.entries(p.links || {}).map(([k, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</div>
       </div>
     </article>`;
@@ -114,22 +114,28 @@
 
   const pubRoot = $("#pub-list");
   if (pubRoot) {
-    const state = { q: "", topic: "All" };
-    const chips = $("#topic-chips");
-    chips.innerHTML = ["All", ...L.topics].map((t) => `<button class="chip${t === "All" ? " active" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
-    chips.addEventListener("click", (e) => {
-      const b = e.target.closest(".chip"); if (!b) return;
-      state.topic = b.dataset.t;
-      chips.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
-      draw();
-    });
+    const state = { q: "", topic: "All", type: "All" };
+    const chipGroup = (el, values, key) => {
+      el.innerHTML = ["All", ...values].map((t) => `<button class="chip${t === "All" ? " active" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+      el.addEventListener("click", (e) => {
+        const b = e.target.closest(".chip"); if (!b) return;
+        state[key] = b.dataset.t;
+        el.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === b));
+        draw();
+      });
+    };
+    chipGroup($("#topic-chips"), L.topics, "topic");
+    if ($("#type-chips")) chipGroup($("#type-chips"), L.types || [], "type");
     $("#pub-search").addEventListener("input", (e) => { state.q = e.target.value.toLowerCase(); draw(); });
 
     function draw() {
       const list = L.publications.filter((p) =>
         (state.topic === "All" || (p.tags || []).includes(state.topic)) &&
+        (state.type === "All" || p.type === state.type) &&
         (!state.q || `${p.title} ${p.authors} ${p.venue}`.toLowerCase().includes(state.q)));
       const years = [...new Set(list.map((p) => p.year))].sort((a, b) => b - a);
+      const count = $("#pub-count");
+      if (count) count.textContent = `${list.length} of ${L.publications.length} publications`;
       pubRoot.innerHTML = list.length
         ? years.map((y) => `<h3 class="pub-year">${y}</h3>${list.filter((p) => p.year === y).map(pubHTML).join("")}`).join("")
         : `<div class="empty">No publications match your filters.</div>`;
@@ -180,12 +186,21 @@
         <span class="kind">${esc(s.kind)}</span>
         <h3>${esc(s.name)}</h3>
         <p>${esc(s.desc)}</p>
-        <div class="foot">
-          <div class="tags">${s.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          <a class="link-arrow" href="${esc(s.url)}" target="_blank" rel="noopener">View</a>
+        ${s.paper ? `<div class="repo-paper">Paper: <a href="${esc(s.paper.url)}" target="_blank" rel="noopener">${esc(s.paper.label)}</a></div>` : ""}
+        <div class="tags">${(s.tags || []).map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+        <div class="foot pub-links">
+          ${(s.links || (s.url ? [{ label: "View", url: s.url }] : [])).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
         </div>
       </article>`).join("");
   }
+
+  /* ---------- Live counts (home page stats) ---------- */
+  const counts = {
+    publications: L.publications.filter((p) => p.type !== "Abstract").length,
+    software: (L.software || []).length,
+    abstracts: L.publications.filter((p) => p.type === "Abstract").length
+  };
+  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = counts[el.dataset.count] ?? el.textContent; });
 
   /* ---------- Email placeholders ---------- */
   document.querySelectorAll("[data-email]").forEach((a) => { a.href = `mailto:${L.email}`; a.textContent ||= L.email; });

@@ -29,14 +29,19 @@
           <input id="pub-search" class="search" type="search" placeholder="Search titles, authors, venues…" aria-label="Search publications">
           <div class="chips" id="topic-chips" role="group" aria-label="Filter by topic"></div>
         </div>
+        <div class="pub-tools">
+          <span class="filter-label">Type</span>
+          <div class="chips" id="type-chips" role="group" aria-label="Filter by type"></div>
+          <span id="pub-count" class="pub-count"></span>
+        </div>
         <div id="pub-list"></div>
-        <p class="notice mt-2">For a complete and up-to-date list, see our <a href="#" id="scholar-link" target="_blank" rel="noopener">Google Scholar profile</a>.</p>
+        <p class="notice mt-2">For a complete and up-to-date list, see the <a href="#" id="orcid-link" target="_blank" rel="noopener">ORCID profile</a> of our lab lead.</p>
       </div>
     </section>
   </main>
   <footer id="site-footer"></footer>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
-  <script>document.getElementById("scholar-link").href = LAB.scholar;</script>
+  <script>document.getElementById("orcid-link").href = LAB.orcid;</script>
 </body>
 </html>
