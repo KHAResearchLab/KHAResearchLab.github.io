@@ -223,19 +223,249 @@
   document.querySelectorAll("[data-email]").forEach((a) => { a.href = `mailto:${L.email}`; a.textContent ||= L.email; });
 
   /* ---------- Hero knowledge-graph background ---------- */
-  const g = $(".hero-graph");
-  if (g) {
-    let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    const W = 1200, H = 640, nodes = [];
-    for (let i = 0; i < 46; i++) nodes.push({ x: 420 + rnd() * 780, y: rnd() * H, r: 2 + rnd() * 4, hot: rnd() < .18 });
-    let edges = "";
-    nodes.forEach((a, i) => nodes.slice(i + 1).forEach((b) => {
-      const d = Math.hypot(a.x - b.x, a.y - b.y);
-      if (d < 150) edges += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${a.hot && b.hot ? "#c8102e" : "#ffffff"}" stroke-opacity="${a.hot && b.hot ? .7 : .12}" stroke-width="1"/>`;
-    }));
-    const circles = nodes.map((n, i) => `<circle cx="${n.x}" cy="${n.y}" r="${n.hot ? n.r + 2 : n.r}" fill="${n.hot ? "#c8102e" : "#ffffff"}" fill-opacity="${n.hot ? 1 : .55}">
-      ${n.hot ? `<animate attributeName="r" values="${n.r + 2};${n.r + 4.5};${n.r + 2}" dur="${3 + (i % 4)}s" repeatCount="indefinite"/>` : ""}</circle>`).join("");
-    g.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${edges}${circles}</svg>`;
+  const graphHost = $(".hero-graph");
+  if (graphHost) {
+    const RED = "216,28,52", WHITE = "255,255,255";
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const canvas = document.createElement("canvas");
+    canvas.setAttribute("aria-hidden", "true");
+    graphHost.appendChild(canvas);
+    const ctx = canvas.getContext("2d");
+
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+
+    let W = 1, H = 1, link = 170, nodes = [], pulses = [];
+    const ptr = { x: .5, y: .5, tx: .5, ty: .5, near: -1, fine: false };
+
+    // one node per ~13k px², and a link radius of 1.45 mean spacings, so the web
+    // stays equally woven on a phone and on a wide desktop
+    const nodeCount = () => Math.round(Math.max(28, Math.min(78, (W * H) / 13000)));
+    const linkFor = (count) => Math.min(230, Math.max(110, 1.45 * Math.sqrt((W * H) / count)));
+
+    const build = () => {
+      seed = 7;
+      const count = nodeCount();
+      link = linkFor(count);
+      nodes = [];
+      for (let i = 0; i < count; i++) {
+        const z = .4 + rnd() * .6;                      // depth: size, speed, parallax
+        nodes.push({
+          x: W * (.08 + rnd() * .92), y: H * rnd(),
+          vx: (rnd() - .5) * 13 * z, vy: (rnd() - .5) * 13 * z,  // px per second
+          r: (2 + rnd() * 3.4) * (.6 + z * .4), z,
+          hot: rnd() < .17, phase: rnd() * 6.283
+        });
+      }
+      pulses = [];
+    };
+
+    const resize = () => {
+      const w = graphHost.clientWidth, h = graphHost.clientHeight;
+      if (!w || !h) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      canvas.style.width = w + "px"; canvas.style.height = h + "px";
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!nodes.length) { W = w; H = h; build(); }
+      else {
+        const sx = w / W, sy = h / H;
+        nodes.forEach((n) => { n.x *= sx; n.y *= sy; });
+        W = w; H = h; link = linkFor(nodes.length);
+      }
+    };
+
+    const neighbours = (i, skip) => {
+      const out = [];
+      for (let j = 0; j < nodes.length; j++) {
+        if (j === i || j === skip) continue;
+        const dx = nodes[j].x - nodes[i].x, dy = nodes[j].y - nodes[i].y;
+        if (dx * dx + dy * dy < link * link) out.push(j);
+      }
+      return out;
+    };
+
+    /* a pulse is a signal travelling edge to edge, the way a fact propagates
+       through a knowledge graph */
+    const spawnPulse = () => {
+      if (pulses.length > 7 || !nodes.length) return;
+      const a = (Math.random() * nodes.length) | 0;
+      const c = neighbours(a, -1);
+      if (!c.length) return;
+      pulses.push({ a, b: c[(Math.random() * c.length) | 0], t: 0,
+                    speed: .45 + Math.random() * .4, hops: 2 + ((Math.random() * 4) | 0),
+                    hot: Math.random() < .55 });
+    };
+
+    const step = (dt) => {
+      ptr.x += (ptr.tx - ptr.x) * Math.min(1, dt * 3);
+      ptr.y += (ptr.ty - ptr.y) * Math.min(1, dt * 3);
+
+      for (const n of nodes) {
+        n.x += n.vx * dt; n.y += n.vy * dt;
+        if (n.x < -40) n.x = W + 40; else if (n.x > W + 40) n.x = -40;
+        if (n.y < -40) n.y = H + 40; else if (n.y > H + 40) n.y = -40;
+      }
+
+      for (let i = pulses.length - 1; i >= 0; i--) {
+        const p = pulses[i];
+        p.t += p.speed * dt;
+        if (p.t < 1) continue;
+        if (--p.hops <= 0) { pulses.splice(i, 1); continue; }
+        const c = neighbours(p.b, p.a);                  // hop on, never straight back
+        if (!c.length) { pulses.splice(i, 1); continue; }
+        p.a = p.b; p.b = c[(Math.random() * c.length) | 0]; p.t = 0;
+      }
+
+      // nearest node to the cursor, so the graph answers the pointer
+      ptr.near = -1;
+      if (ptr.fine) {
+        const px = ptr.x * W, py = ptr.y * H;
+        let best = link * link;
+        for (let i = 0; i < nodes.length; i++) {
+          const dx = nodes[i].x - px, dy = nodes[i].y - py, d = dx * dx + dy * dy;
+          if (d < best) { best = d; ptr.near = i; }
+        }
+      }
+    };
+
+    const draw = (time) => {
+      ctx.clearRect(0, 0, W, H);
+
+      // slow red bloom drifting behind the graph
+      const gx = W * (.66 + Math.cos(time * .07) * .16), gy = H * (.44 + Math.sin(time * .09) * .24);
+      const bloom = ctx.createRadialGradient(gx, gy, 0, gx, gy, Math.max(W, H) * .5);
+      bloom.addColorStop(0, `rgba(${RED},.13)`);
+      bloom.addColorStop(.55, `rgba(${RED},.04)`);
+      bloom.addColorStop(1, `rgba(${RED},0)`);
+      ctx.fillStyle = bloom; ctx.fillRect(0, 0, W, H);
+
+      const px = (ptr.x - .5) * 2, py = (ptr.y - .5) * 2;   // -1 .. 1
+      const sx = (n) => n.x + px * 26 * n.z, sy = (n) => n.y + py * 18 * n.z;
+
+      // edges, bucketed by strength so the whole web is four strokes, not a thousand
+      const BUCKETS = 4;
+      const plain = Array.from({ length: BUCKETS }, () => new Path2D());
+      const warm = Array.from({ length: BUCKETS }, () => new Path2D());
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i], ax = sx(a), ay = sy(a);
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], dx = b.x - a.x, dy = b.y - a.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 > link * link) continue;
+          const s = 1 - Math.sqrt(d2) / link;
+          const k = Math.min(BUCKETS - 1, (s * BUCKETS) | 0);
+          const path = (a.hot && b.hot) ? warm[k] : plain[k];
+          path.moveTo(ax, ay); path.lineTo(sx(b), sy(b));
+        }
+      }
+      ctx.lineWidth = 1;
+      for (let k = 0; k < BUCKETS; k++) {
+        const s = (k + .5) / BUCKETS;
+        ctx.strokeStyle = `rgba(${WHITE},${(.24 * s).toFixed(3)})`; ctx.stroke(plain[k]);
+        ctx.strokeStyle = `rgba(${RED},${(.72 * s).toFixed(3)})`; ctx.stroke(warm[k]);
+      }
+
+      // the cursor joins the web
+      if (ptr.near >= 0) {
+        const cx = ptr.x * W, cy = ptr.y * H;
+        const reach = new Path2D();
+        for (let i = 0; i < nodes.length; i++) {
+          const dx = nodes[i].x - cx, dy = nodes[i].y - cy;
+          if (dx * dx + dy * dy > link * link) continue;
+          reach.moveTo(cx, cy); reach.lineTo(sx(nodes[i]), sy(nodes[i]));
+        }
+        ctx.strokeStyle = `rgba(${RED},.22)`; ctx.stroke(reach);
+      }
+
+      // nodes
+      for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        const beat = n.hot ? 1 + Math.sin(time * 1.5 + n.phase) * .28 : 1;
+        const lit = i === ptr.near;
+        const r = (n.r + (n.hot ? 1.6 : 0)) * beat * (lit ? 1.6 : 1);
+        const x = sx(n), y = sy(n);
+        if (n.hot || lit) {
+          const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 5);
+          halo.addColorStop(0, `rgba(${RED},${lit ? .5 : .32})`);
+          halo.addColorStop(1, `rgba(${RED},0)`);
+          ctx.fillStyle = halo;
+          ctx.beginPath(); ctx.arc(x, y, r * 5, 0, 6.283); ctx.fill();
+        }
+        ctx.fillStyle = n.hot || lit ? `rgba(${RED},1)` : `rgba(${WHITE},${(.34 + n.z * .38).toFixed(2)})`;
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+      }
+
+      // travelling signals, with a short comet tail along the edge
+      for (const p of pulses) {
+        const a = nodes[p.a], b = nodes[p.b];
+        if (!a || !b) continue;
+        const ax = sx(a), ay = sy(a), bx = sx(b), by = sy(b);
+        const t1 = p.t, t0 = Math.max(0, p.t - .22);
+        const x1 = ax + (bx - ax) * t1, y1 = ay + (by - ay) * t1;
+        const x0 = ax + (bx - ax) * t0, y0 = ay + (by - ay) * t0;
+        const col = p.hot ? RED : WHITE;
+        const tail = ctx.createLinearGradient(x0, y0, x1, y1);
+        tail.addColorStop(0, `rgba(${col},0)`);
+        tail.addColorStop(1, `rgba(${col},${p.hot ? .85 : .5})`);
+        ctx.strokeStyle = tail; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        const head = ctx.createRadialGradient(x1, y1, 0, x1, y1, 7);
+        head.addColorStop(0, `rgba(${col},.9)`);
+        head.addColorStop(1, `rgba(${col},0)`);
+        ctx.fillStyle = head;
+        ctx.beginPath(); ctx.arc(x1, y1, 7, 0, 6.283); ctx.fill();
+      }
+      ctx.lineWidth = 1;
+    };
+
+    /* ----- lifecycle: only animate when it is on screen, visible and wanted ----- */
+    let raf = 0, last = 0, spawnIn = .6, onScreen = true, running = false;
+
+    const frame = (now) => {
+      raf = requestAnimationFrame(frame);
+      const t = now / 1000;
+      const dt = last ? Math.min(.05, t - last) : .016;
+      last = t;
+      spawnIn -= dt;
+      if (spawnIn <= 0) { spawnPulse(); spawnIn = .5 + Math.random() * 1.1; }
+      step(dt); draw(t);
+    };
+
+    const start = () => {
+      if (running || reduceMotion.matches || !onScreen || document.hidden) return;
+      running = true; last = 0; raf = requestAnimationFrame(frame);
+    };
+    const stop = () => { running = false; cancelAnimationFrame(raf); };
+
+    resize();
+    if (reduceMotion.matches) draw(0); else start();
+
+    // ResizeObserver, not just window resize: the hero also changes height when the
+    // web fonts land and the headline rewraps
+    const onBoxChange = () => { resize(); if (!running) draw(0); };
+    if ("ResizeObserver" in window) new ResizeObserver(onBoxChange).observe(graphHost);
+    else addEventListener("resize", onBoxChange, { passive: true });
+    document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    reduceMotion.addEventListener("change", (e) => { stop(); if (e.matches) draw(0); else start(); });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((es) => {
+        onScreen = es[0].isIntersecting;
+        onScreen ? start() : stop();
+      }, { threshold: 0 }).observe(graphHost);
+    }
+
+    if (matchMedia("(pointer: fine)").matches) {
+      ptr.fine = true;
+      const hero = graphHost.closest(".hero") || graphHost;
+      hero.addEventListener("pointermove", (e) => {
+        const r = hero.getBoundingClientRect();
+        ptr.tx = (e.clientX - r.left) / r.width;
+        ptr.ty = (e.clientY - r.top) / r.height;
+      }, { passive: true });
+      hero.addEventListener("pointerleave", () => { ptr.tx = .5; ptr.ty = .5; ptr.near = -1; }, { passive: true });
+    }
   }
 
   /* ---------- Reveal on scroll ---------- */
