@@ -17,7 +17,7 @@
 
   const brandHTML = (logo) => `
     <a class="brand" href="index.html" aria-label="${esc(L.short)} home">
-      <img src="assets/img/${logo}" alt="" width="40" height="40">
+      <img src="assets/img/${logo}" alt="" width="42" height="42" decoding="async">
       <span class="brand-text">
         <span class="brand-name">KHA <span>Research Lab</span></span>
         <span class="brand-sub">Knowledge-driven Healthcare AI</span>
@@ -30,7 +30,7 @@
     header.className = "site-header";
     header.innerHTML = `
       <div class="container">
-        ${brandHTML("logo.svg")}
+        ${brandHTML("logo-mark.png")}
         <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
         <nav class="nav" aria-label="Main">
           ${NAV.map(([h, t]) => `<a href="${h}" class="${h === here ? "active" : ""}"${h === here ? ' aria-current="page"' : ""}>${t}</a>`).join("")}
@@ -52,7 +52,7 @@
       <div class="container">
         <div class="footer-grid">
           <div>
-            ${brandHTML("logo-reverse.svg")}
+            ${brandHTML("logo-mark-reverse.png")}
             <p>${esc(L.tagline)}</p>
             <p class="mb-0">${esc(L.location)}<br><a href="mailto:${esc(L.email)}">${esc(L.email)}</a></p>
           </div>
