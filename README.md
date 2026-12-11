@@ -33,9 +33,9 @@ Research-area text is in `research.html` and the home-page cards in `index.html`
 
 | Role | Hex |
 |---|---|
-| Crimson (primary) | `#C8102E` |
-| Crimson dark (hover) | `#9B0D23` |
-| Crimson soft (on black) | `#E8495F` |
+| Crimson (primary, from the logo) | `#D81C34` |
+| Crimson dark (hover) | `#9A1020` |
+| Crimson soft (on black) | `#EA4A60` |
 | Ink black | `#111214` |
 | Body gray | `#3D4047` |
 | Warm white (alt sections) | `#F7F6F4` |
@@ -65,19 +65,27 @@ Open `index.html` directly in a browser. No server is needed.
 
 ## Logo
 
-Files are in `assets/logo/`. Open `assets/logo/brand.html` to see them all together.
+The brand kit is in `assets/logo/png/`. Open `assets/logo/brand.html` to see every file, the favicon set and the palette. All PNGs have transparent backgrounds.
+
+Each logo comes in these colour versions: `color` (light backgrounds), `white` and `ondark` (dark backgrounds), `black` (one-colour print).
 
 | File | Use |
 |---|---|
-| `khalab-mark.svg` / `png/khalab-mark-300dpi.png` (2400×2400) | Icon on light backgrounds |
-| `khalab-mark-reverse.svg` / `png/khalab-mark-reverse-300dpi.png` | Icon on dark backgrounds |
-| `png/khalab-logo-horizontal-300dpi.png` (4068×816) | Full logo, transparent, for light backgrounds |
-| `png/khalab-logo-horizontal-reverse-300dpi.png` | Full logo, transparent, for dark backgrounds |
-| `png/khalab-logo-horizontal-white-bg-300dpi.png` / `-black-bg-` | Full logo on a solid background (slides, posters) |
+| `kha-mark-*-512w.png` | Mark only (icon) |
+| `kha-lockup-horizontal-*-1600w.png` | Mark + full name, side by side (headers, slides) |
+| `kha-lockup-horizontal-short-*-1600w.png` | Mark + short name, side by side |
+| `kha-lockup-vertical-*-1200w.png` | Mark above full name (posters, title slides) |
+| `kha-lockup-vertical-short-*-1200w.png` | Mark above short name |
+| `kha-wordmark-*-800w.png` | Name only |
+| `avatar-light-1024.png` / `avatar-dark-1024.png` | Profile pictures (GitHub org, social media) |
+| `og-image-light-1200x630.png` / `og-image-dark-1200x630.png` | Link-preview images |
 
-Concept: the four arms of a medical cross are four data modalities (imaging, genomics, clinical records, physiological signals). They meet at a red knowledge-graph / AI hub, which stands for knowledge-driven multimodal AI for healthcare.
+Files the site itself uses:
+- `assets/img/logo-mark.png` (header) and `logo-mark-reverse.png` (footer)
+- `assets/img/og-image.png` (link previews)
+- `assets/favicon/` (browser tab icons, Apple/Android icons, web manifest)
 
-The SVG lockups use the Inter font. On machines without Inter, use the PNGs.
+The logo master is a 2048 px raster image. These files print well up to about 15 cm at 600 DPI. For anything larger, such as a banner or sign, redraw the logo as a vector first. The 600/900 DPI print files are kept outside this repo.
 
 ## Seeing your changes
 
