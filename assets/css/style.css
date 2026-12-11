@@ -128,10 +128,17 @@ p { margin: 0 0 1em; }
 .hero .lead { color: #aeb1b8; }
 .hero-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
 .hero-graph { position: absolute; inset: 0; z-index: 1; opacity: .9; }
-.hero-graph svg { width: 100%; height: 100%; }
+.hero-graph canvas { display: block; width: 100%; height: 100%; }
 .hero::after { /* fade graph under text */
   content: ""; position: absolute; inset: 0; z-index: 1;
   background: linear-gradient(90deg, var(--ink) 25%, rgba(17,18,20,.6) 60%, rgba(17,18,20,.15));
+}
+/* on a phone the text fills the width, so veil the graph top-to-bottom instead
+   of left-to-right — otherwise the horizontal fade hides almost all of it */
+@media (max-width: 760px) {
+  .hero::after {
+    background: linear-gradient(180deg, rgba(17,18,20,.2), rgba(17,18,20,.72) 30%, rgba(17,18,20,.9) 58%);
+  }
 }
 
 .page-hero { background: var(--ink); color: #b6b9c0; padding: 80px 0 64px; position: relative; overflow: hidden; }
@@ -317,6 +324,7 @@ p { margin: 0 0 1em; }
 .reveal { opacity: 0; transform: translateY(14px); transition: .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+/* The hero graph reads prefers-reduced-motion in JS and paints a single still frame. */
 
 /* ---------- Publications: type badge, filters, count ---------- */
 .pub-tools + .pub-tools { margin-top: -16px; }
