@@ -170,7 +170,7 @@
         <div class="body">
           <h3>${esc(m.name)}</h3>
           <div class="role">${esc(m.role)}</div>
-          <p>${esc(m.bio)}</p>
+          ${m.bio ? `<p>${esc(m.bio)}</p>` : ""}
           ${m.links && m.links.length ? `<div class="plinks">${m.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join("")}</div>` : ""}
         </div>
       </article>`).join("");
@@ -178,7 +178,7 @@
   const listInto = (id, arr) => {
     const el = $(id); if (!el) return;
     if (!arr.length) { el.closest(".people-group").remove(); return; }
-    el.innerHTML = arr.map((c) => `<li><b>${esc(c.name)}</b>${c.detail ? `<br><span>${esc(c.detail)}</span>` : ""}</li>`).join("");
+    el.innerHTML = arr.map((c) => `<li><b>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}</b>${c.detail ? `<br><span>${esc(c.detail)}</span>` : ""}</li>`).join("");
   };
   listInto("#collaborators", L.collaborators);
   listInto("#alumni", L.alumni);

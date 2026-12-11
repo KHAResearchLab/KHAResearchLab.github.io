@@ -44,17 +44,18 @@ window.LAB = {
   members: [
     // { name: "Full Name", initials: "FN", role: "PhD Student", photo: "assets/img/people/name.jpg",
     //   bio: "Research interests.", links: [{ label: "Website", url: "https://..." }] }
+    { name: "Duc-Toan Nguyen", initials: "DTN", role: "Research Member", photo: "", bio: "", links: [] },
+    { name: "Phi Pham-Van-Hoang", initials: "PPVH", role: "Research Member", photo: "", bio: "", links: [] },
+    { name: "Tan-Phat Huynh", initials: "TPH", role: "Research Member", photo: "", bio: "", links: [] },
+    { name: "Kieng-Quan Huynh", initials: "KQH", role: "Research Member", photo: "", bio: "", links: [] }
   ],
 
   collaborators: [
-    // { name: "Full Name", detail: "Department, Institution" }  (detail is optional)
+    // { name: "Full Name", detail: "Department, Institution", url: "https://..." }  (detail and url are optional)
     { name: "Ngoc-Thac Pham", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
-    { name: "Quang Anh N. D.", detail: "" },
+    { name: "Quang Anh N. D.", detail: "", url: "https://www.linkedin.com/in/fiyud/" },
     { name: "Huong-Giang Le", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
-    { name: "Dang-Khoa Pham", detail: "" },
-    { name: "Phi Pham-Van-Hoang", detail: "" },
-    { name: "Duc-Toan Nguyen", detail: "" },
-    { name: "Tan-Phat Huynh", detail: "" }
+    { name: "Dang-Khoa Pham", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" }
   ],
 
   alumni: [
