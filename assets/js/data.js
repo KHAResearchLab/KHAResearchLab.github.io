@@ -51,9 +51,12 @@ window.LAB = {
   ],
 
   collaborators: [
-    // { name: "Full Name", detail: "Department, Institution", url: "https://..." }  (detail and url are optional)
+    // { name: "Full Name", detail: "Department, Institution", url: "https://..." }  (detail and url are optional;
+    //   for several affiliations, use a list: detail: ["Affiliation 1", "Affiliation 2"])
     { name: "Ngoc-Thac Pham", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
-    { name: "Quang Anh N. D.", detail: "", url: "https://www.linkedin.com/in/fiyud/" },
+    { name: "Quang Anh N. D.", url: "https://www.linkedin.com/in/fiyud/",
+      detail: ["London Digital Twin Research Centre, Middlesex University, London NW4 4BT, United Kingdom",
+               "Agora Intelligence Laboratory, Ha Noi 100000, Vietnam"] },
     { name: "Huong-Giang Le", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
     { name: "Dang-Khoa Pham", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" }
   ],
