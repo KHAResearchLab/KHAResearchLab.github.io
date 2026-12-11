@@ -46,20 +46,21 @@ window.LAB = {
     //   bio: "Research interests.", links: [{ label: "Website", url: "https://..." }] }
     { name: "Duc-Toan Nguyen", initials: "DTN", role: "Research Member", photo: "", bio: "", links: [] },
     { name: "Phi Pham-Van-Hoang", initials: "PPVH", role: "Research Member", photo: "", bio: "", links: [] },
-    { name: "Tan-Phat Huynh", initials: "TPH", role: "Research Member", photo: "", bio: "", links: [] },
     { name: "Kieng-Quan Huynh", initials: "KQH", role: "Research Member", photo: "", bio: "", links: [] }
   ],
 
   collaborators: [
-    // { name: "Full Name", degree: "PhD", detail: "Department, Institution", url: "https://..." }  (degree, detail and url are optional;
+    // { name: "Full Name", initials: "FN", degree: "PhD", photo: "assets/img/people/name.jpg", detail: "Department, Institution", url: "https://..." }
+    //   (degree, photo, detail and url are optional; with no photo, the initials are shown;
     //   for several affiliations, use a list: detail: ["Affiliation 1", "Affiliation 2"])
-    { name: "Kuei-Hung Lai", degree: "PhD", detail: "Graduate Institute of Pharmacognosy, Taipei Medical University, Taipei, Taiwan" },
-    { name: "Ngoc-Thac Pham", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
-    { name: "Quang Anh N. D.", url: "https://www.linkedin.com/in/fiyud/",
+    { name: "Kuei-Hung Lai", initials: "KHL", degree: "PhD", detail: "Graduate Institute of Pharmacognosy, Taipei Medical University, Taipei, Taiwan" },
+    { name: "Ngoc-Thac Pham", initials: "NTP", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
+    { name: "Quang Anh N. D.", initials: "QA", url: "https://www.linkedin.com/in/fiyud/",
       detail: ["London Digital Twin Research Centre, Middlesex University, London NW4 4BT, United Kingdom",
                "Agora Intelligence Laboratory, Ha Noi 100000, Vietnam"] },
-    { name: "Huong-Giang Le", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
-    { name: "Dang-Khoa Pham", degree: "PhD", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" }
+    { name: "Huong-Giang Le", initials: "HGL", degree: "PhD", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
+    { name: "Dang-Khoa Pham", initials: "DKP", degree: "PhD", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" },
+    { name: "Tan-Phat Huynh", initials: "TPH", detail: "Institute of Plant and Microbial Biology, Academia Sinica, Taipei 115201, Taiwan" }
   ],
 
   alumni: [
