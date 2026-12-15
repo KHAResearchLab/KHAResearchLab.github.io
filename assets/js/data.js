@@ -46,7 +46,9 @@ window.LAB = {
     //   bio: "Research interests.", links: [{ label: "Website", url: "https://..." }] }
     { name: "Duc-Toan Nguyen", initials: "DTN", role: "Research Member", photo: "", bio: "", links: [] },
     { name: "Phi Pham-Van-Hoang", initials: "PPVH", role: "Research Member", photo: "", bio: "", links: [] },
-    { name: "Kieng-Quan Huynh", initials: "KQH", role: "Research Member", photo: "", bio: "", links: [] }
+    { name: "Kieng-Quan Huynh", initials: "KQH", role: "Research Member", photo: "", bio: "", links: [] },
+    { name: "Manh D. Ho", initials: "MDH", role: "Research Member", photo: "", bio: "", links: [] },
+    { name: "Nguyen-Phat Vo", initials: "NPV", role: "Research Member", photo: "", bio: "", links: [] }
   ],
 
   collaborators: [
@@ -60,7 +62,10 @@ window.LAB = {
                "Agora Intelligence Laboratory, Ha Noi 100000, Vietnam"] },
     { name: "Huong-Giang Le", initials: "HGL", degree: "PhD", url: "https://www.researchgate.net/profile/Huong-Giang-Le-2", detail: "School of Pharmacy, University of Medicine and Pharmacy at Ho Chi Minh City, Vietnam" },
     { name: "Dang-Khoa Pham", initials: "DKP", detail: "Department of Industrial and Systems Engineering, North Carolina A&T State University, Greensboro, NC 27411, USA" },
-    { name: "Tan-Phat Huynh", initials: "TPH", detail: "Institute of Plant and Microbial Biology, Academia Sinica, Taipei 115201, Taiwan" }
+    { name: "Tan-Phat Huynh", initials: "TPH", detail: "Institute of Plant and Microbial Biology, Academia Sinica, Taipei 115201, Taiwan" },
+    { name: "Minh-Thu Phung", initials: "MTP", url: "https://scholar.google.com/citations?user=3hmmjjgAAAAJ",
+      detail: ["International Master Program in Medicine, College of Medicine, Taipei Medical University, Taipei, Taiwan",
+               "Department of Embryology - Pathology - Forensic Medicine, Faculty of Medicine, Can Tho University of Medicine and Pharmacy, Can Tho, Vietnam"] }
   ],
 
   alumni: [
