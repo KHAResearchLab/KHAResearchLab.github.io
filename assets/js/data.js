@@ -25,7 +25,7 @@ window.LAB = {
   pi: {
     name: "Quang-Hien (Henry) Kha, MD, PhD",
     initials: "QHK",
-    photo: "", // e.g. "assets/img/people/henry.jpg"
+    photo: "assets/img/people/henry.jpg",
     role: "Founder & Lead",
     affiliation: "Postdoctoral Fellow, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center",
     bio: [
@@ -65,7 +65,8 @@ window.LAB = {
     { name: "Tan-Phat Huynh", initials: "TPH", detail: "Institute of Plant and Microbial Biology, Academia Sinica, Taipei 115201, Taiwan" },
     { name: "Minh-Thu Phung", initials: "MTP", degree: "MD", url: "https://scholar.google.com/citations?user=3hmmjjgAAAAJ",
       detail: ["International Master Program in Medicine, College of Medicine, Taipei Medical University, Taipei, Taiwan",
-               "Department of Embryology - Pathology - Forensic Medicine, Faculty of Medicine, Can Tho University of Medicine and Pharmacy, Can Tho, Vietnam"] }
+               "Department of Embryology - Pathology - Forensic Medicine, Faculty of Medicine, Can Tho University of Medicine and Pharmacy, Can Tho, Vietnam"] },
+    { name: "Anh-Tu Tran", initials: "ATT", degree: "PhD", url: "https://www.linkedin.com/in/tu-anh-tran-314172177/", detail: "Graduate Institute of Biomedical Sciences, Chang Gung University, Taoyuan 333323, Taiwan" }
   ],
 
   alumni: [
