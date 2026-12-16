@@ -25,7 +25,7 @@ window.LAB = {
   pi: {
     name: "Quang-Hien (Henry) Kha, MD, PhD",
     initials: "QHK",
-    photo: "assets/img/people/henry.jpg",
+    photo: "assets/img/people/henry.jpg?v=202612152330",
     role: "Founder & Lead",
     affiliation: "Postdoctoral Fellow, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center",
     bio: [
