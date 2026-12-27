@@ -53,7 +53,7 @@ window.LAB = {
 
   mentors: [
     // Same fields as collaborators
-    { name: "Jia Wu", initials: "JW", degree: "PhD", url: "https://faculty.mdanderson.org/profiles/jia_wu.html",
+    { name: "Jia Wu", initials: "JW", degree: "PhD", role: "Postdoctoral mentor", url: "https://faculty.mdanderson.org/profiles/jia_wu.html",
       detail: ["Associate Professor, Department of Thoracic/Head and Neck Medical Oncology, The University of Texas MD Anderson Cancer Center, Houston, TX, USA",
                "Associate Professor, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center, Houston, TX, USA"] }
   ],
@@ -78,7 +78,7 @@ window.LAB = {
       detail: ["Department of Psychiatry and Psychotherapy, Charité – Universitätsmedizin Berlin, Berlin, Germany",
                "University of Social Sciences and Humanities, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam",
                "Department of Internal Medicine, Thu Duc General Hospital, Ho Chi Minh City, Vietnam"] },
-    { name: "Nghiep Tran Thanh Pham", initials: "NTTP", degree: "MD, MS", url: "https://orcid.org/0009-0009-2212-8797", detail: "Department of Neurology, Hoan My Saigon Hospital, Ho Chi Minh City, Vietnam" }
+    { name: "Thanh-Nghiep Pham-Tran", initials: "TNPT", degree: "MD, MS", url: "https://orcid.org/0009-0009-2212-8797", detail: "Department of Neurology, Hoan My Saigon Hospital, Ho Chi Minh City, Vietnam" }
   ],
 
   alumni: [

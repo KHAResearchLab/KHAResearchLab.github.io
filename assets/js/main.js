@@ -188,6 +188,7 @@
         ${photo(c)}
         <div class="body">
           <h3>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}${c.degree ? `<span class="degree">, ${esc(c.degree)}</span>` : ""}</h3>
+          ${c.role ? `<div class="role">${esc(c.role)}</div>` : ""}
           ${c.detail && c.detail.length ? `<p class="affil">${[].concat(c.detail).map(esc).join("<br>")}</p>` : ""}
         </div>
       </article>`).join("");
