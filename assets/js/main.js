@@ -67,7 +67,6 @@
         </div>
         <div class="footer-bottom">
           <span>© ${new Date().getFullYear()} ${esc(L.name)}</span>
-          <span class="disclaimer">KHA Research Lab is an independent research group. Institutional affiliations listed belong to individual members; this is not an official website of any institution, and views expressed are the authors' own.</span>
         </div>
       </div>`;
   }

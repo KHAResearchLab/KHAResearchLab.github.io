@@ -30,7 +30,7 @@ window.LAB = {
     affiliation: "Postdoctoral Fellow, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center",
     bio: [
       "Henry is a Postdoctoral Fellow in the Department of Imaging Physics at The University of Texas MD Anderson Cancer Center. Henry trained at Taipei Medical University, working on explainable machine learning for drug–drug and drug–food interaction prediction, radiomics, and protein bioinformatics.",
-      "Henry's research spans CT and MRI radiomics for cancer prognosis, uncertainty-aware models for drug safety, and interpretable AI for clinical prediction, with more than 50 publications and over 1,100 citations. KHA Research Lab brings this work together around one goal: AI that combines medical knowledge with multimodal patient data to support safer, more trustworthy cancer care."
+      "Henry's research spans CT and MRI radiomics for cancer prognosis, uncertainty-aware models for drug safety, and interpretable AI for clinical prediction, with more than 50 publications and over 1,100 citations. KHA Research Lab, an independent research group, brings this work together around one goal: AI that combines medical knowledge with multimodal patient data to support safer, more trustworthy cancer care."
     ],
     links: [
       { label: "Google Scholar", url: "https://scholar.google.com/citations?user=gYxFdzcAAAAJ&hl=en" },
