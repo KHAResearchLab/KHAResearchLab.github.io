@@ -180,10 +180,10 @@
     if (!arr.length) { el.closest(".people-group").remove(); return; }
     el.innerHTML = arr.map((c) => `<li><b>${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.name)}</a>` : esc(c.name)}${c.degree ? `, ${esc(c.degree)}` : ""}</b>${c.detail && c.detail.length ? `<br><span>${[].concat(c.detail).map(esc).join("<br>")}</span>` : ""}</li>`).join("");
   };
-  const collabEl = $("#collaborators");
-  if (collabEl && !L.collaborators.length) collabEl.closest(".people-group").remove();
-  else if (collabEl) {
-    collabEl.innerHTML = L.collaborators.map((c) => `
+  const cardsInto = (id, arr) => {
+    const el = $(id); if (!el) return;
+    if (!arr || !arr.length) { el.closest(".people-group").remove(); return; }
+    el.innerHTML = arr.map((c) => `
       <article class="card person person--collab">
         ${photo(c)}
         <div class="body">
@@ -191,7 +191,9 @@
           ${c.detail && c.detail.length ? `<p class="affil">${[].concat(c.detail).map(esc).join("<br>")}</p>` : ""}
         </div>
       </article>`).join("");
-  }
+  };
+  cardsInto("#mentors", L.mentors);
+  cardsInto("#collaborators", L.collaborators);
   listInto("#alumni", L.alumni);
 
   /* ---------- Software ---------- */

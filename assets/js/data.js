@@ -51,6 +51,13 @@ window.LAB = {
     { name: "Nguyen-Phat Vo", initials: "NPV", role: "Research Member", photo: "", bio: "", links: [] }
   ],
 
+  mentors: [
+    // Same fields as collaborators
+    { name: "Jia Wu", initials: "JW", degree: "PhD", url: "https://faculty.mdanderson.org/profiles/jia_wu.html",
+      detail: ["Associate Professor, Department of Thoracic/Head and Neck Medical Oncology, The University of Texas MD Anderson Cancer Center, Houston, TX, USA",
+               "Associate Professor, Department of Imaging Physics, The University of Texas MD Anderson Cancer Center, Houston, TX, USA"] }
+  ],
+
   collaborators: [
     // { name: "Full Name", initials: "FN", degree: "PhD", photo: "assets/img/people/name.jpg", detail: "Department, Institution", url: "https://..." }
     //   (degree, photo, detail and url are optional; with no photo, the initials are shown;
