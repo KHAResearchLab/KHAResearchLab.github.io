@@ -74,10 +74,10 @@ window.LAB = {
       detail: ["International Master Program in Medicine, College of Medicine, Taipei Medical University, Taipei, Taiwan",
                "Department of Embryology - Pathology - Forensic Medicine, Faculty of Medicine, Can Tho University of Medicine and Pharmacy, Can Tho, Vietnam"] },
     { name: "Anh-Tu Tran", initials: "ATT", degree: "PhD", url: "https://www.linkedin.com/in/tu-anh-tran-314172177/", detail: "Graduate Institute of Biomedical Sciences, Chang Gung University, Taoyuan 333323, Taiwan" },
-    { name: "Vu Hoang Anh Nguyen", initials: "VHAN", degree: "MD", url: "https://scholar.google.com/citations?user=EjrYrpMAAAAJ",
-      detail: ["Department of Psychiatry and Psychotherapy, Charité – Universitätsmedizin Berlin, Berlin, Germany",
-               "University of Social Sciences and Humanities, Vietnam National University Ho Chi Minh City, Ho Chi Minh City, Vietnam",
-               "Department of Internal Medicine, Thu Duc General Hospital, Ho Chi Minh City, Vietnam"] },
+    { name: "Vu Hoang Anh Nguyen", initials: "VHAN", degree: "MS", url: "https://scholar.google.com/citations?user=EjrYrpMAAAAJ",
+      detail: ["Research Center for Genetics and Reproductive Health, University of Health Sciences, Vietnam National University, Ho Chi Minh City, Vietnam",
+               "Department of Psychosomatic Medicine, Thu Duc General Hospital, Ho Chi Minh City, Vietnam",
+               "Office of Psychotherapy, Men's Health Clinic, Vietnam"] },
     { name: "Thanh-Nghiep Pham-Tran", initials: "TNPT", degree: "MD, MS", url: "https://orcid.org/0009-0009-2212-8797", detail: "Department of Neurology, Hoan My Saigon Hospital, Ho Chi Minh City, Vietnam" }
   ],
 
